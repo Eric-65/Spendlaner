@@ -1,0 +1,9 @@
+.counter {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0;
+  color: var(--fg-muted);
+  vertical-align: super;
+  margin-left: var(--sp-2);
+}

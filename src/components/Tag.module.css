@@ -1,0 +1,40 @@
+.tag {
+  --tone: var(--c-neutral);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--fg);
+  background: color-mix(in oklch, var(--tone) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--tone) 45%, transparent);
+}
+.tag::before {
+  content: '';
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.neutral::before {
+  display: none;
+}
+.paid {
+  --tone: var(--c-paid);
+}
+.waiting {
+  --tone: var(--c-waiting);
+}
+.refused {
+  --tone: var(--c-refused);
+}
+.accent,
+.onchain {
+  --tone: var(--c-accent);
+}
+.client {
+  --tone: var(--c-neutral);
+}

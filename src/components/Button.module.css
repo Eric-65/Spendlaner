@@ -1,0 +1,63 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-sm);
+  border-radius: var(--r-pill);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.pill,
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: var(--r-pill);
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    background-color var(--dur-fast);
+}
+.pill {
+  padding: 0 var(--sp-5);
+}
+.circle {
+  width: 2.75rem;
+}
+.circle svg {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.btn:hover:not(:disabled) .circle svg {
+  transform: rotate(45deg);
+}
+.primary .pill,
+.primary .circle {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+.ghost .pill,
+.ghost .circle {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ghost:hover .pill {
+  background: color-mix(in oklch, var(--fg) 8%, transparent);
+}
+.danger .pill {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c-refused) 60%, transparent);
+}
+.small .pill {
+  min-height: 2.25rem;
+  padding: 0 var(--sp-4);
+}

@@ -1,0 +1,19 @@
+.stat {
+  display: grid;
+  gap: var(--sp-1);
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--fg-muted);
+}
+.value {
+  font-size: var(--fs-2xl);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--lh-snug);
+  font-variant-numeric: tabular-nums;
+}
+.hint {
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+}

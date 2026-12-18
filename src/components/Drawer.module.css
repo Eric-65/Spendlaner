@@ -1,0 +1,61 @@
+.drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  width: min(100%, 36rem);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow-lg);
+}
+.drawer[open] {
+  animation: slide-in var(--dur-med) var(--ease-out);
+}
+.drawer::backdrop {
+  background: oklch(0 0 0 / 0.5);
+  backdrop-filter: blur(2px);
+}
+@keyframes slide-in {
+  from {
+    translate: 100% 0;
+  }
+}
+.panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border-bottom: 1px solid var(--line);
+}
+.head h2 {
+  font-size: var(--fs-xl);
+}
+.close {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.body {
+  overflow-y: auto;
+  padding: var(--sp-5);
+}
+.foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid var(--line);
+}
