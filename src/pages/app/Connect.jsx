@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import Button from '../../components/Button.jsx';
 import SlotLabel from '../../components/SlotLabel.jsx';
+import Picture from '../../components/Picture.jsx';
+import { imageSlots } from '../../lib/imageSlots.js';
 import s from './Connect.module.css';
 
 /** Mock sign-in. Nothing is signed; both options just open the dashboard. */
@@ -16,8 +18,24 @@ export default function Connect() {
 
   return (
     <main className={`${s.wrap} tone-dark`}>
-      <div className={s.aurora} aria-hidden="true" />
-      <SlotLabel slot="connect-aurora" className={s.slot} />
+      {imageSlots['connect-aurora'].ready ? (
+        <>
+          <Picture
+            slot="connect-aurora"
+            alt=""
+            priority
+            sizes="(max-aspect-ratio: 2268/1631) 139vh, 100vw"
+            className={s.photo}
+            imgClassName={s.photoImg}
+          />
+          <div className={s.scrim} aria-hidden="true" />
+        </>
+      ) : (
+        <>
+          <div className={s.aurora} aria-hidden="true" />
+          <SlotLabel slot="connect-aurora" className={s.slot} />
+        </>
+      )}
       <div className={s.card}>
         <Link to="/" className={s.brand}>
           Spendlaner

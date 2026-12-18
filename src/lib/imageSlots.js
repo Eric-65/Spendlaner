@@ -1,19 +1,20 @@
 /*
  * Every UI image slot in one place.
  *
- * To add a photo: put the files in public/images/ named after the slot
- * (e.g. how-1.avif, how-1.webp, how-1@800.webp ...), set ready: true, and
- * add a credit line to public/images/CREDITS.md. Until then the slot shows a
- * labelled placeholder saying where its image goes.
+ * To add a photo: export public/images/<slot>-<width>.{avif,webp} for each
+ * width in `widths`, set ready: true, and add a credit line to
+ * public/images/CREDITS.md. Until then the slot shows a labelled placeholder
+ * saying where its image goes.
  */
 export const imageSlots = {
   // Hero (marketing, dark). Optional: currently drawn with canvas + CSS.
   'hero-aurora': {
-    size: '2400×1600',
-    ratio: '3 / 2',
+    size: '2576×1288',
+    ratio: '2 / 1',
     where: 'Home › Hero background',
-    brief: 'Glowing light arc over a planet’s edge, cyan to white, on midnight navy',
-    ready: false,
+    brief: 'Sunrise over a planet’s edge with a blue rim, on a starfield',
+    widths: [768, 1280, 1920, 2576],
+    ready: true,
   },
   // How it works collage (2×2)
   'how-1': {
@@ -118,12 +119,18 @@ export const imageSlots = {
   },
   // Dashboard
   'connect-aurora': {
-    size: '2400×1600',
-    ratio: '3 / 2',
+    size: '2268×1631',
+    ratio: '2268 / 1631',
     where: 'Dashboard › Connect background',
-    brief: 'Same aurora/arc as the hero, darker crop',
-    ready: false,
+    brief: 'Galaxy over a planet’s horizon with a glow at the edge',
+    widths: [768, 1280, 1920, 2268],
+    ready: true,
   },
 };
 
-export const slotPath = (slot, ext = 'webp') => `/images/${slot}.${ext}`;
+export const slotPath = (slot, ext = 'webp', width) =>
+  width ? `/images/${slot}-${width}.${ext}` : `/images/${slot}.${ext}`;
+
+/** srcset string for a ready slot, e.g. "/images/x-768.avif 768w, ...". */
+export const slotSrcSet = (slot, ext) =>
+  (imageSlots[slot]?.widths ?? []).map((w) => `${slotPath(slot, ext, w)} ${w}w`).join(', ');

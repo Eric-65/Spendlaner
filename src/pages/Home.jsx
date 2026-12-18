@@ -8,6 +8,8 @@ import ImageFrame from '../components/ImageFrame.jsx';
 import Accordion from '../components/Accordion.jsx';
 import Avatars from '../components/Avatars.jsx';
 import SlotLabel from '../components/SlotLabel.jsx';
+import Picture from '../components/Picture.jsx';
+import { imageSlots } from '../lib/imageSlots.js';
 import Tag from '../components/Tag.jsx';
 import { Segmented } from '../components/Toggle.jsx';
 import Starfield from '../components/marketing/Starfield.jsx';
@@ -47,9 +49,23 @@ export default function Home() {
 function Hero() {
   return (
     <section className={`${s.hero} tone-dark`} aria-labelledby="hero-title">
-      <Starfield className={s.stars} />
-      <div className={s.arc} aria-hidden="true" />
-      <SlotLabel slot="hero-aurora" className={s.heroSlot} />
+      {imageSlots['hero-aurora'].ready ? (
+        <Picture
+          slot="hero-aurora"
+          alt=""
+          priority
+          sizes="(max-aspect-ratio: 2/1) 200vh, 100vw"
+          className={s.heroPhoto}
+          imgClassName={s.heroPhotoImg}
+        />
+      ) : (
+        <>
+          <div className={s.arc} aria-hidden="true" />
+          <SlotLabel slot="hero-aurora" className={s.heroSlot} />
+        </>
+      )}
+      <Starfield className={s.stars} density={0.00008} />
+      <div className={s.scrim} aria-hidden="true" />
       <div className={`container ${s.heroInner}`}>
         <p className={s.wordmark} aria-hidden="true">
           Spendlaner
