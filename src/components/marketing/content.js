@@ -31,7 +31,7 @@ export const features = [
     stat: 'Every payment over your threshold waited for a tap in testnet runs', // TODO: real number
     tags: ['Passkey', 'Vouchers', 'On-chain'],
     hue: 210,
-    alt: 'Image for the approval lane feature',
+    alt: 'A hand holding a phone, thumb on the home button',
   },
   {
     title: 'Merchant lanes',
@@ -39,7 +39,7 @@ export const features = [
     stat: '0 payments to unlisted payees in testnet runs', // TODO: real number
     tags: ['Allow-list', 'Origin binding', 'x402'],
     hue: 320,
-    alt: 'Image for the merchant lanes feature',
+    alt: 'Light trails along separate road lanes at night',
   },
   {
     title: 'Crew budgets',
@@ -47,7 +47,7 @@ export const features = [
     stat: '0 overspend in testnet runs', // TODO: real number
     tags: ['Shared cap', 'Multi-agent'],
     hue: 30,
-    alt: 'Image for the crew budgets feature',
+    alt: 'A team around a table covered in notebooks and sticky notes',
   },
   {
     title: 'Safe retries',
@@ -55,7 +55,7 @@ export const features = [
     stat: '0 double payments on retried calls in testnet runs', // TODO: real number
     tags: ['Idempotency', 'Client'],
     hue: 150,
-    alt: 'Image for the safe retries feature',
+    alt: 'A woman with a guitar walking into a spiralling tunnel of light',
   },
   {
     title: 'Audit and alerts',
@@ -63,7 +63,7 @@ export const features = [
     stat: 'Every 402 challenge and payment logged from RPC events', // TODO: confirm once wired
     tags: ['RPC events', 'Alerts'],
     hue: 260,
-    alt: 'Image for the audit and alerts feature',
+    alt: 'A tablet showing charts beside a coffee cup',
   },
   {
     title: 'Works everywhere',
@@ -71,7 +71,7 @@ export const features = [
     stat: 'One lane, three ways in: SDK, MCP and REST', // TODO: confirm once shipped
     tags: ['SDK', 'MCP', 'REST'],
     hue: 90,
-    alt: 'Image for the works everywhere feature',
+    alt: 'A laptop, phone and tablet on a wooden desk',
   },
 ];
 

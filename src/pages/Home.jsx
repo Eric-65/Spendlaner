@@ -114,10 +114,18 @@ function BuiltOn() {
 
 function HowItWorks() {
   const collage = [
-    { slot: 'how-1', hue: 20, alt: 'A person working on a laptop' },
-    { slot: 'how-2', hue: 200, alt: 'Abstract light over a planet’s edge' },
-    { slot: 'how-3', hue: 300, alt: 'Colourful objects on a desk' },
-    { slot: 'how-4', hue: 120, alt: 'A small team reviewing a screen together' },
+    {
+      slot: 'how-1',
+      hue: 20,
+      alt: 'A smiling woman in a red beanie in front of a colourful pop-art wall',
+    },
+    { slot: 'how-2', hue: 200, alt: 'An open laptop glowing with vivid colour' },
+    { slot: 'how-3', hue: 300, alt: 'A hand tapping a phone screen' },
+    {
+      slot: 'how-4',
+      hue: 120,
+      alt: 'Three people working together at a sunny table with a laptop',
+    },
   ];
   return (
     <section id="how" className="section tone-white" aria-labelledby="how-title">
